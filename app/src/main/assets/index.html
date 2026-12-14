@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101820">
+<title>Unit Converter</title>
+<style>
+:root{--bg:#101820;--panel:#18232d;--panel2:#202e39;--line:#344653;--text:#edf3f6;--muted:#9aabb5;--blue:#36a9e1;--blue2:#1679b5;--green:#8bc34a;--danger:#ff7474}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,"Segoe UI",Arial,sans-serif;min-height:100vh}.app{max-width:520px;margin:auto;min-height:100vh;padding:0 16px 28px}.top{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:650;letter-spacing:.2px}.mark{width:31px;height:31px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-size:17px}.status{font-size:10px;letter-spacing:1.2px;color:var(--green)}.quantity{margin:20px 0 16px}.caption{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-bottom:8px}.quantityBtn,.unitBtn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:15px 14px;font-size:16px;text-align:left}.quantityBtn{border-left:4px solid var(--blue);font-weight:650}.chev{color:var(--blue);font-size:18px}.measure{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}.measureHead{padding:10px 13px 0;font-size:10px;letter-spacing:1.3px;color:var(--muted)}.measureRow{display:flex;align-items:center;gap:10px;padding:6px 12px 12px}.value{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:31px;font-weight:500;padding:7px 0;width:40%}.unitBtn{width:auto;min-width:118px;max-width:48%;padding:11px 10px;font-size:13px;gap:8px;background:var(--panel2)}.unitBtn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swaprow{display:flex;justify-content:center;margin:-2px 0 10px}.swap{width:39px;height:39px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--blue);font-size:20px}.answer{background:#122c3c;border:1px solid #24516a;border-radius:8px;padding:13px 15px;margin:14px 0 12px}.answerLabel{font-size:10px;letter-spacing:1.3px;color:#8fc9e6}.answerLine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.answerValue{font-size:24px;font-weight:650;overflow-wrap:anywhere}.copy{background:#1c4962;color:#d8f1ff;border:1px solid #39718e;border-radius:5px;padding:8px 12px}.keypad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,48px);gap:7px;margin-top:12px}.key.back{grid-column:4;grid-row:1 / span 2}.key.clear-key{grid-column:4;grid-row:3 / span 2}.key{height:100%;min-height:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:20px}.key:active,.unitBtn:active,.quantityBtn:active{background:#294354}.key.action{color:var(--blue);font-size:16px}.key.enter{background:var(--blue2);border-color:var(--blue2);color:white}.history{margin-top:23px}.historyTitle{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:650;margin-bottom:9px}.clear{border:0;background:transparent;color:var(--blue);font-size:12px}.historyItem{padding:11px 12px;border:1px solid var(--line);background:var(--panel);border-radius:6px;margin-bottom:6px;font-size:12px;color:#c5d2d9}.empty{color:var(--muted);font-size:12px;padding:10px 2px}.foot{text-align:center;color:#657984;font-size:10px;margin:24px 0}.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}.overlay.open{display:flex}.sheet{width:100%;max-width:520px;max-height:82vh;background:#18232d;border:1px solid #3b5260;border-radius:14px 14px 0 0;padding:14px 16px 24px;overflow:auto}.sheetTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-size:16px;font-weight:650}.close{border:0;background:transparent;color:var(--muted);font-size:25px}.search{width:100%;padding:12px;border-radius:6px;border:1px solid var(--line);background:#101820;color:var(--text);outline:none;font-size:14px;margin-bottom:10px}.option{width:100%;padding:13px 11px;background:transparent;border:0;border-bottom:1px solid #2c3b46;color:var(--text);display:flex;justify-content:space-between;text-align:left;gap:10px;font-size:14px}.option small{color:var(--muted)}.option.selected{color:var(--blue)}@media(min-height:800px){.keypad{grid-template-rows:repeat(4,53px)}.app{padding-top:4px}}
+
+.topActions{display:flex;gap:8px}
+.topBtn{width:39px;height:39px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);font-size:20px}
+.panelBackdrop{position:fixed;inset:0;background:#0009;z-index:8;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+.panelBackdrop.show{visibility:visible;opacity:1}
+.sidePanel{position:absolute;top:0;bottom:0;width:min(86%,360px);background:var(--bg);border:1px solid var(--line);padding:18px 15px;overflow-y:auto;transition:transform .25s ease}
+.rightPanel{right:0;transform:translateX(100%)}
+.leftPanel{left:0;transform:translateX(-100%)}
+.panelBackdrop.show .sidePanel{transform:translateX(0)}
+.panelHeader{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.historyClear{margin-bottom:12px}
+.settingGroup{margin:22px 0}
+.settingGroup label{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px;margin-bottom:10px}
+.settingOption{width:100%;display:flex;justify-content:space-between;padding:14px 11px;background:var(--panel);border:1px solid var(--line);color:var(--text);margin-bottom:7px;border-radius:6px;text-align:left}
+.settingOption span{color:var(--blue)}
+.settingGroup select{width:100%;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:14px}
+.switchRow{display:flex;align-items:center;justify-content:space-between;padding:13px 11px;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--text);font-size:14px;cursor:pointer}
+.settingGroup label.switchRow{display:flex;color:var(--text);font-size:14px;letter-spacing:0;margin:0}
+.switchRow input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{width:43px;height:24px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;position:relative;transition:.2s}
+.switch:after{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:var(--muted);transition:.2s}
+.switchRow input:checked+.switch{background:var(--blue2);border-color:var(--blue)}
+.switchRow input:checked+.switch:after{transform:translateX(19px);background:white}
+.menuBtn{font-size:23px;border:0;background:transparent;padding:0}
+.appTitle{font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+#output{white-space:nowrap;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;scrollbar-width:thin;flex:1;min-width:0;display:block}
+.settingNote{color:var(--muted);font-size:11px;margin-top:35px}
+body.light{--bg:#f1f4f6;--panel:#fff;--panel2:#e6edf1;--line:#cbd6dc;--text:#17232b;--muted:#637782}
+body.light .answer{background:#e3f2fa;color:#17232b}
+body.light .historyItem{color:#344650}
+@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.value{font-size:27px}.unitBtn{min-width:105px;font-size:12px}}
+
+/* Floating selection window */
+.overlay{
+ position:fixed;inset:0;background:transparent;
+ display:none;align-items:center;justify-content:center;
+ z-index:20;padding:18px;
+}
+.overlay.open{display:flex}
+.sheet{
+ width:100%;max-width:440px;max-height:76vh;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:12px;
+ overflow-y:auto;
+ box-shadow:0 12px 35px #0004;
+}
+.sheetTop{
+ display:flex;justify-content:flex-end;align-items:center;
+ margin-bottom:5px;
+}
+.sheetTop span{display:none}
+.sheetTop .close{
+ width:32px;height:32px;border-radius:6px;
+ font-size:22px;background:var(--panel2);
+}
+.search{margin-bottom:8px}
+.option{padding:14px 11px}
+.option:active{background:var(--panel2)}
+
+
+.top{position:relative}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;font-weight:800;white-space:nowrap;letter-spacing:.6px}
+
+
+.settingField{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin-bottom:8px;color:var(--text);font-size:13px}
+.settingField select{max-width:55%;padding:8px 25px 8px 9px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:13px}
+.settingVersion{color:var(--muted);font-size:11px;text-align:center;margin-top:20px;padding:10px}
+.settingGroup{margin:20px 0}
+
+
+/* ===== RESPONSIVE LAYOUT ===== */
+html{
+ width:100%;
+ min-height:100%;
+ -webkit-text-size-adjust:100%;
+}
+body{
+ width:100%;
+ min-width:280px;
+ min-height:100dvh;
+}
+.app{
+ width:100%;
+ max-width:520px;
+ min-height:100dvh;
+ margin:0 auto;
+ padding-left:clamp(10px,3.5vw,20px);
+ padding-right:clamp(10px,3.5vw,20px);
+}
+.measureRow{
+ min-width:0;
+ width:100%;
+}
+.value{
+ min-width:0;
+ width:0;
+ flex:1 1 0;
+ font-size:clamp(23px,6.5vw,34px);
+}
+.unitBtn{
+ min-width:0;
+ width:auto;
+ max-width:48%;
+ flex:0 1 48%;
+ font-size:clamp(11px,3.2vw,14px);
+}
+.answerValue{
+ font-size:clamp(19px,5.5vw,27px);
+ min-width:0;
+}
+.keypad{
+ width:100%;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-template-rows:repeat(4,clamp(44px,7dvh,64px));
+ gap:clamp(5px,1.5vw,9px);
+}
+.key{
+ min-width:0;
+ font-size:clamp(17px,5vw,23px);
+}
+.sidePanel{
+ width:min(88%,380px);
+ max-height:100dvh;
+ padding:clamp(14px,3.5vw,20px);
+}
+.sheet{
+ width:100%;
+ max-height:85dvh;
+}
+.option,.settingOption,.switchRow{
+ min-height:44px;
+}
+.search,select,button{
+ max-width:100%;
+}
+@media(max-width:360px){
+ .app{padding-left:9px;padding-right:9px}
+ .measureRow{gap:6px}
+ .unitBtn{padding:10px 7px}
+ .keypad{gap:5px}
+}
+@media(min-width:600px){
+ .app{max-width:520px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .app{padding-bottom:12px}
+ .top{height:48px}
+ .quantity{margin:10px 0}
+ .answer{margin:8px 0}
+ .keypad{grid-template-rows:repeat(4,clamp(38px,11vh,52px))}
+ .sidePanel,.sheet{max-height:100dvh}
+}
+
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand"><span class="appTitle">UNIT CONVERTER</span></div><div class="topActions"><button class="topBtn menuBtn" onclick="openPanel('settings')" aria-label="Settings">☰</button></div></header>
+<section class="quantity"><div class="caption">MEASUREMENT</div><button class="quantityBtn" onclick="openPicker('quantity')"><span id="quantityName">Pressure</span><span class="chev">⌄</span></button></section>
+<section class="measure"><div class="measureHead">INPUT VALUE</div><div class="measureRow"><input id="input" class="value" value="1" inputmode="none" readonly aria-label="Input value"><button class="unitBtn" onclick="openPicker('from')"><span id="fromName">bar</span><span class="chev">⌄</span></button></div></section>
+<div class="swaprow"><button class="swap" onclick="swapUnits()" aria-label="Swap units">⇅</button></div>
+<section class="measure"><div class="measureHead">CONVERTED VALUE</div><div class="measureRow"><div class="value" id="output">14.50377377</div><button class="unitBtn" onclick="openPicker('to')"><span id="toName">psi</span><span class="chev">⌄</span></button></div></section>
+
+<div class="keypad">
+<button class="key" onclick="key('7')">7</button>
+<button class="key" onclick="key('8')">8</button>
+<button class="key" onclick="key('9')">9</button>
+<button class="key action back" onclick="key('back')">⌫</button>
+<button class="key" onclick="key('4')">4</button>
+<button class="key" onclick="key('5')">5</button>
+<button class="key" onclick="key('6')">6</button>
+<button class="key" onclick="key('1')">1</button>
+<button class="key" onclick="key('2')">2</button>
+<button class="key" onclick="key('3')">3</button>
+<button class="key action clear-key" onclick="key('clear')">AC</button>
+<button class="key action" onclick="key('±')">±</button>
+<button class="key" onclick="key('0')">0</button>
+<button class="key" onclick="key('.')">.</button>
+</div>
+</main>
+<div class="panelBackdrop" id="settingsBackdrop" onclick="closePanel('settings')">
+ <aside class="sidePanel leftPanel" onclick="event.stopPropagation()">
+  <div class="panelHeader"><span>SETTINGS</span><button class="close" onclick="closePanel('settings')">×</button></div>
+  <div class="settingGroup">
+   <label>APPEARANCE</label>
+   <div class="settingField"><span>Theme</span>
+    <select id="themeSelect" onchange="setTheme(this.value)">
+     <option value="system">System default</option>
+     <option value="dark">Dark</option>
+     <option value="light">Light</option>
+    </select>
+   </div>
+   <div class="settingField"><span>Accent colour</span>
+    <select id="accentSelect" onchange="setAccent(this.value)">
+     <option value="blue">Blue</option>
+     <option value="purple">Purple</option>
+     <option value="green">Green</option>
+     <option value="orange">Orange</option>
+    </select>
+   </div>
+  </div>
+  <div class="settingGroup">
+   <label>FORMATTING</label>
+   <div class="settingField"><span>Decimal places</span>
+    <select id="precisionSelect" onchange="setPrecision(this.value)">
+     <option value="2">2</option>
+     <option value="4">4</option>
+     <option value="5">5</option>
+     <option value="6">6</option>
+     <option value="8">8</option>
+     <option value="10">10</option>
+     <option value="12">12</option>
+     <option value="14">14</option>
+     <option value="16">16</option>
+     <option value="all">All digits</option>
+    </select>
+   </div>
+   <label class="switchRow"><span>Group separators</span><input id="groupToggle" type="checkbox" onchange="setGrouping(this.checked)"><span class="switch"></span></label>
+  </div>
+  <div class="settingGroup">
+   <label>DATA</label>
+   <button class="settingOption" onclick="closePanel('settings');openPanel('history')">History <span>›</span></button>
+  </div>
+  <div class="settingGroup">
+   <label>ABOUT</label>
+   <button class="settingOption" onclick="showAboutInfo('Terms of Use')">Terms of Use <span>›</span></button>
+   <button class="settingOption" onclick="showAboutInfo('Third Party Notices')">Third Party Notices <span>›</span></button>
+   <button class="settingOption" onclick="showAboutInfo('Rate this App')">Rate this App <span>›</span></button>
+   <div class="settingVersion">Unit Converter · Version 1.0</div>
+  </div>
+</aside>
+</div>
+<div class="panelBackdrop" id="historyBackdrop" onclick="closePanel('history')">
+ <aside class="sidePanel leftPanel" onclick="event.stopPropagation()">
+  <div class="panelHeader"><button class="close" onclick="closePanel('history');openPanel('settings')">‹</button><span>HISTORY</span><button class="close" onclick="closePanel('history')">×</button></div>
+  <button class="clear historyClear" onclick="clearHistory()">CLEAR ALL</button>
+  <div id="history"></div>
+ </aside>
+</div>
+<div class="overlay" id="overlay" onclick="outsideClose(event)"><div class="sheet"><div class="sheetTop"><span id="sheetTitle">Select</span><button class="close" onclick="closePicker()">×</button></div><input id="pickerSearch" class="search" placeholder="Search..." oninput="renderPicker()"><div id="options"></div></div></div>
+<script>
+// Pressure factors are expressed in pascals.
+const pressure={Pa:["Pascal","Pa",1],kPa:["Kilopascal","kPa",1000],MPa:["Megapascal","MPa",1e6],GPa:["Gigapascal","GPa",1e9],hPa:["Hectopascal","hPa",100],bar:["Bar","bar",1e5],mbar:["Millibar","mbar",100],µbar:["Microbar","µbar",.1],atm:["Standard atmosphere","atm",101325],atm50:["Technical atmosphere","at",98066.5],psi:["Pounds per square inch","psi",6894.757293],ksi:["Kips per square inch","ksi",6894757.293],psf:["Pounds per square foot","psf",47.88025898],inHg:["Inches of mercury","inHg",3386.389],mmHg:["Millimeters of mercury","mmHg",133.3223684],torr:["Torr","Torr",133.3223684],inH2O:["Inches of water column","inH₂O",249.08891],ftH2O:["Feet of water column","ftH₂O",2989.06692],mmH2O:["Millimeters of water column","mmH₂O",9.80665],cmH2O:["Centimeters of water column","cmH₂O",98.0665],kgfcm2:["Kilogram-force / cm²","kgf/cm²",98066.5],kgfm2:["Kilogram-force / m²","kgf/m²",9.80665],gfcm2:["Gram-force / cm²","gf/cm²",98.0665],dynpcm2:["Dyne / cm²","dyn/cm²",.1],dynpm2:["Dyne / m²","dyn/m²",.0001],Ncm2:["Newton / cm²","N/cm²",10000],Nm2:["Newton / m²","N/m²",1],mPa:["Millipascal","mPa",.001],µPa:["Micropascal","µPa",1e-6],inH2O4C:["Inches water column @ 4°C","inH₂O @ 4°C",249.08891],mmH2O4C:["Millimeters water @ 4°C","mmH₂O @ 4°C",9.80665],inH2O60F:["Inches water @ 60°F","inH₂O @ 60°F",248.641],ftH2O60F:["Feet water @ 60°F","ftH₂O @ 60°F",2983.92],inH2O39F:["Inches water @ 39.2°F","inH₂O @ 39.2°F",249.082],ftH2O39F:["Feet water @ 39.2°F","ftH₂O @ 39.2°F",2988.98],cmHg:["Centimeters mercury","cmHg",1333.223684],mHg:["Meters mercury","mHg",133322.3684],baria:["Barye","Ba",.1],ksi2:["Kilopound-force / in²","ksi",6894757.293],inSW:["Inches sea water","inSW",101.5],ftSW:["Feet sea water","ftSW",1218],psi1000:["Pounds per square inch ×1000","psi×1000",6894757.293]};
+const linear=(items)=>Object.fromEntries(items.map(x=>[x[0],[x[1],x[0],x[2]]]));
+
+const quantities={
+Pressure:{units:pressure,base:"Pa"},
+
+Temperature:{
+ units:{C:["Celsius","°C"],F:["Fahrenheit","°F"],K:["Kelvin","K"],R:["Rankine","°R"]},
+ convert:(v,a,b)=>{
+  let k=a==="C"?v+273.15:a==="F"?(v-32)*5/9+273.15:a==="R"?v*5/9:v;
+  return b==="C"?k-273.15:b==="F"?(k-273.15)*9/5+32:b==="R"?k*9/5:k;
+ }
+},
+
+Flow:{units:linear([
+ ["m3s","Cubic metre/second",1],
+ ["m3h","Cubic metre/hour",1/3600],
+ ["m3min","Cubic metre/minute",1/60],
+ ["Ls","Litre/second",.001],
+ ["Lmin","Litre/minute",.001/60],
+ ["Lh","Litre/hour",.001/3600],
+ ["mLmin","Millilitre/minute",1e-6/60],
+ ["ft3s","Cubic foot/second",.028316846592],
+ ["ft3min","Cubic foot/minute",.028316846592/60],
+ ["gpmUS","US gallon/minute",.003785411784/60],
+ ["gpmUK","Imperial gallon/minute",.00454609/60]
+]),base:"m3s"},
+
+"Mass Flow":{units:linear([
+ ["kgs","Kilogram/second",1],
+ ["kgmin","Kilogram/minute",1/60],
+ ["kgh","Kilogram/hour",1/3600],
+ ["gs","Gram/second",.001],
+ ["gmin","Gram/minute",.001/60],
+ ["gh","Gram/hour",.001/3600],
+ ["th","Metric tonne/hour",1000/3600],
+ ["lbmin","Pound/minute",.45359237/60],
+ ["lbh","Pound/hour",.45359237/3600]
+]),base:"kgs"},
+
+Volume:{units:linear([
+ ["m3","Cubic metre",1],["L","Litre",.001],
+ ["mL","Millilitre",1e-6],["cm3","Cubic centimetre",1e-6],
+ ["ft3","Cubic foot",.028316846592],
+ ["in3","Cubic inch",1.6387064e-5],
+ ["galUS","US gallon",.003785411784],
+ ["galUK","Imperial gallon",.00454609]
+]),base:"m3"},
+
+Length:{units:linear([
+ ["m","Metre",1],["mm","Millimetre",.001],
+ ["cm","Centimetre",.01],["km","Kilometre",1000],
+ ["µm","Micrometre",1e-6],["nm","Nanometre",1e-9],
+ ["in","Inch",.0254],["ft","Foot",.3048],
+ ["yd","Yard",.9144],["mi","Mile",1609.344]
+]),base:"m"},
+
+Area:{units:linear([
+ ["m2","Square metre",1],["km2","Square kilometre",1e6],
+ ["cm2","Square centimetre",1e-4],
+ ["mm2","Square millimetre",1e-6],
+ ["ha","Hectare",10000],["acre","Acre",4046.8564224],
+ ["ft2","Square foot",.09290304],
+ ["in2","Square inch",.00064516]
+]),base:"m2"},
+
+Mass:{units:linear([
+ ["kg","Kilogram",1],["g","Gram",.001],
+ ["mg","Milligram",1e-6],["µg","Microgram",1e-9],
+ ["t","Metric tonne",1000],["lb","Pound",.45359237],
+ ["oz","Ounce",.028349523125],["st","Stone",6.35029318]
+]),base:"kg"},
+
+Density:{units:linear([
+ ["kgm3","Kilogram/cubic metre",1],
+ ["gcm3","Gram/cubic centimetre",1000],
+ ["kgL","Kilogram/litre",1000],
+ ["gL","Gram/litre",1],
+ ["lbft3","Pound/cubic foot",16.01846337],
+ ["lbgalUS","Pound/US gallon",119.826427]
+]),base:"kgm3"},
+
+Force:{units:linear([
+ ["N","Newton",1],["kN","Kilonewton",1000],
+ ["MN","Meganewton",1e6],["dyn","Dyne",1e-5],
+ ["kgf","Kilogram-force",9.80665],
+ ["gf","Gram-force",.00980665],
+ ["lbf","Pound-force",4.448221615],
+ ["kip","Kip",4448.221615]
+]),base:"N"},
+
+Torque:{units:linear([
+ ["Nm","Newton metre",1],["Ncm","Newton centimetre",.01],
+ ["kNm","Kilonewton metre",1000],
+ ["lbfft","Pound-force foot",1.355817948],
+ ["lbfin","Pound-force inch",.112984829],
+ ["kgfm","Kilogram-force metre",9.80665]
+]),base:"Nm"},
+
+Energy:{units:linear([
+ ["J","Joule",1],["kJ","Kilojoule",1000],
+ ["MJ","Megajoule",1e6],["Wh","Watt-hour",3600],
+ ["kWh","Kilowatt-hour",3600000],
+ ["MWh","Megawatt-hour",3.6e9],
+ ["cal","Calorie",4.184],
+ ["kcal","Kilocalorie",4184],
+ ["BTU","British thermal unit",1055.055852],
+ ["ftlb","Foot-pound",1.355817948]
+]),base:"J"},
+
+Power:{units:linear([
+ ["W","Watt",1],["mW","Milliwatt",.001],
+ ["kW","Kilowatt",1000],["MW","Megawatt",1e6],
+ ["hp","Horsepower",745.699872],
+ ["PS","Metric horsepower",735.49875],
+ ["BTUh","BTU/hour",.29307107]
+]),base:"W"},
+
+Speed:{units:linear([
+ ["ms","Metre/second",1],["kmh","Kilometre/hour",1/3.6],
+ ["mph","Mile/hour",.44704],["fts","Foot/second",.3048],
+ ["knot","Knot",.514444444]
+]),base:"ms"},
+
+Acceleration:{units:linear([
+ ["ms2","Metre/second²",1],
+ ["cms2","Centimetre/second²",.01],
+ ["fts2","Foot/second²",.3048],
+ ["g","Standard gravity",9.80665]
+]),base:"ms2"},
+
+Time:{units:linear([
+ ["s","Second",1],["ms","Millisecond",.001],
+ ["µs","Microsecond",1e-6],["ns","Nanosecond",1e-9],
+ ["min","Minute",60],["h","Hour",3600],
+ ["day","Day",86400]
+]),base:"s"},
+
+Frequency:{units:linear([
+ ["Hz","Hertz",1],["kHz","Kilohertz",1000],
+ ["MHz","Megahertz",1e6],["GHz","Gigahertz",1e9],
+ ["rpm","Revolutions/minute",1/60]
+]),base:"Hz"},
+
+Angle:{units:linear([
+ ["rad","Radian",1],["deg","Degree",Math.PI/180],
+ ["grad","Gradian",Math.PI/200],
+ ["rev","Revolution",2*Math.PI]
+]),base:"rad"},
+
+Voltage:{units:linear([
+ ["V","Volt",1],["mV","Millivolt",.001],
+ ["µV","Microvolt",1e-6],["kV","Kilovolt",1000]
+]),base:"V"},
+
+Current:{units:linear([
+ ["A","Ampere",1],["mA","Milliampere",.001],
+ ["µA","Microampere",1e-6],["kA","Kiloampere",1000]
+]),base:"A"},
+
+Resistance:{units:linear([
+ ["ohm","Ohm",1],["mohm","Milliohm",.001],
+ ["kohm","Kiloohm",1000],["Mohm","Megaohm",1e6]
+]),base:"ohm"},
+
+Capacitance:{units:linear([
+ ["F","Farad",1],["mF","Millifarad",.001],
+ ["uF","Microfarad",1e-6],
+ ["nF","Nanofarad",1e-9],["pF","Picofarad",1e-12]
+]),base:"F"},
+
+Inductance:{units:linear([
+ ["H","Henry",1],["mH","Millihenry",.001],
+ ["uH","Microhenry",1e-6],["nH","Nanohenry",1e-9]
+]),base:"H"},
+
+"Dynamic Viscosity":{units:linear([
+ ["Pas","Pascal-second",1],
+ ["mPas","Millipascal-second",.001],
+ ["uPas","Micropascal-second",1e-6],
+ ["P","Poise",.1],["cP","Centipoise",.001]
+]),base:"Pas"},
+
+"Kinematic Viscosity":{units:linear([
+ ["m2s","Square metre/second",1],
+ ["mm2s","Square millimetre/second",1e-6],
+ ["cm2s","Square centimetre/second",1e-4],
+ ["St","Stokes",1e-4],["cSt","Centistokes",1e-6]
+]),base:"m2s"}
+};
+let quantity="Pressure",from="bar",to="psi",pickerTarget="",lastSaved="",historyTimer=null;
+const $=id=>document.getElementById(id);const unitMap=()=>quantities[quantity].units;const label=k=>unitMap()[k]?.[1]||k;
+let precision=localStorage.getItem("converterPrecision")||"6";
+function fmt(n){
+ if(!Number.isFinite(n))return "—";
+ if(precision==="all")return n.toString();
+ let digits=Number(precision);
+ return n.toLocaleString(undefined,{
+  minimumFractionDigits:digits,
+  maximumFractionDigits:digits,
+  useGrouping:useGrouping
+ });
+}
+function calc(){let v=Number($('input').value);let q=quantities[quantity],out;if(!Number.isFinite(v)){out=NaN}else if(q.convert)out=q.convert(v,from,to);else out=v*unitMap()[from][2]/unitMap()[to][2];let s=fmt(out);$('output').textContent=s;$('fromName').textContent=label(from);$('toName').textContent=label(to);$('quantityName').textContent=quantity;if(Number.isFinite(v)&&$('input').value!==""){clearTimeout(historyTimer);historyTimer=setTimeout(()=>saveHistory(v,out),650);}}
+function key(k){let el=$('input'),v=el.value;if(k==='clear')v='';else if(k==='back')v=v.slice(0,-1);else if(k==='±')v=v.startsWith('-')?v.slice(1):'-'+v;else if(k==='.') {if(!v.includes('.'))v+=(v?'':'0')+'.';}else if(k==='00'){if(v===''||v==='0')v='0';else v+='00';}else {if(v==='0')v=k;else v+=k;}el.value=v;calc();}
+function swapUnits(){[from,to]=[to,from];calc();}
+function openPicker(target){pickerTarget=target;$('pickerSearch').value='';$('pickerSearch').placeholder=target==='quantity'?'Search measurements...':'Search units...';$('overlay').classList.add('open');renderPicker();}
+function closePicker(){$('overlay').classList.remove('open')};function outsideClose(e){if(e.target===$('overlay'))closePicker()}
+function renderPicker(){let q=$('pickerSearch').value.toLowerCase(),arr=pickerTarget==='quantity'?Object.keys(quantities).map(k=>[k,k,'']):Object.entries(unitMap()).map(([k,v])=>[k,v[0],v[1]]);$('options').innerHTML='';arr.filter(x=>x.join(' ').toLowerCase().includes(q)).forEach(x=>{let b=document.createElement('button');b.className='option'+((pickerTarget==='quantity'?quantity:pickerTarget==='from'?from:to)===x[0]?' selected':'');b.innerHTML=`<span>${x[1]}</span><small>${x[2]||''}</small>`;b.onclick=()=>{if(pickerTarget==='quantity'){quantity=x[0];let keys=Object.keys(unitMap());from=keys[0];to=keys[Math.min(1,keys.length-1)];}else if(pickerTarget==='from')from=x[0];else to=x[0];closePicker();calc();};$('options').appendChild(b);});if(!$('options').children.length)$('options').innerHTML='<div class="empty">No matching units.</div>';}
+
+function saveHistory(v,out){if(!Number.isFinite(out))return;let item=`${fmt(v)} ${label(from)} → ${fmt(out)} ${label(to)} (${quantity})`;if(item===lastSaved)return;lastSaved=item;let h=JSON.parse(localStorage.getItem('pressureHistory')||'[]');if(h[0]===item)return;h.unshift(item);localStorage.setItem('pressureHistory',JSON.stringify(h.slice(0,8)));renderHistory();}
+function saveCurrent(){calc();}function renderHistory(){let h=JSON.parse(localStorage.getItem('pressureHistory')||'[]');$('history').innerHTML=h.length?h.map(x=>`<div class="historyItem"></div>`).join(''):'<div class="empty">No conversions recorded yet.</div>';[...$('history').children].forEach((el,i)=>el.textContent=h[i]);}
+function clearHistory(){if(confirm('Clear all conversion history?')){localStorage.removeItem('pressureHistory');lastSaved='';renderHistory();}}
+let useGrouping=localStorage.getItem('converterGrouping')!=='false';
+
+function init(){calc();renderHistory();}init();
+
+function openPanel(which){document.getElementById(which+'Backdrop').classList.add('show');}
+function closePanel(which){document.getElementById(which+'Backdrop').classList.remove('show');}
+
+
+
+function setGrouping(enabled){
+ useGrouping=enabled;
+ localStorage.setItem('converterGrouping',String(enabled));
+ calc();
+}
+
+function setAccent(value){
+ const accents={
+  blue:['#3296e8','#1769aa'],
+  purple:['#a78bfa','#7c3aed'],
+  green:['#34c98b','#159866'],
+  orange:['#f59e42','#d97706']
+ };
+ const chosen=accents[value]||accents.blue;
+ document.documentElement.style.setProperty('--blue',chosen[0]);
+ document.documentElement.style.setProperty('--blue2',chosen[1]);
+ localStorage.setItem('converterAccent',value);
+}
+
+function showAboutInfo(section){
+ const messages={
+  'Terms of Use':'Unit Converter is provided for general conversion purposes. Always verify critical engineering and measurement calculations independently.',
+  'Third Party Notices':'This app uses Android System WebView and standard web technologies.',
+  'Rate this App':'Thank you for using Unit Converter!'
+ };
+ alert(messages[section]||section);
+}
+
+function setPrecision(v){precision=v;localStorage.setItem('converterPrecision',precision);calc();}
+function applyTheme(theme){
+ const light=theme==='light'||(theme==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches);
+ document.body.classList.toggle('light',light);
+}
+function setTheme(theme){
+ localStorage.setItem('converterTheme',theme);
+ applyTheme(theme);
+ const select=document.getElementById('themeSelect');
+ if(select)select.value=theme;
+}
+(function(){
+ const theme=localStorage.getItem('converterTheme')||'dark';
+ setTheme(theme);
+ const precisionSelect=document.getElementById('precisionSelect');
+ if([...precisionSelect.options].some(o=>o.value===String(precision))){
+  precisionSelect.value=String(precision);
+ }else{
+  precision='6';
+  precisionSelect.value='6';
+ }
+ const groupToggle=document.getElementById('groupToggle');
+ groupToggle.checked=useGrouping;
+ const accent=localStorage.getItem('converterAccent')||'blue';
+ document.getElementById('accentSelect').value=accent;
+ setAccent(accent);
+ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{
+  if((localStorage.getItem('converterTheme')||'dark')==='system')applyTheme('system');
+ });
+})();
+
+</script></body></html>

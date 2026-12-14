@@ -1,0 +1,9 @@
+.gradle/
+build/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.idsig
+.DS_Store
+Thumbs.db
