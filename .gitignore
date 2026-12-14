@@ -1,9 +1,32 @@
+# Gradle
 .gradle/
 build/
 **/build/
+.kotlin/
+
+# Local configuration
 local.properties
+
+# Android Studio
+captures/
+.externalNativeBuild/
+.cxx/
+.idea/
+*.iml
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Generated files
+*.log
+*.aab
+output-metadata.json
+
+# Signing keys
 *.jks
 *.keystore
 *.idsig
+
+# OS files
 .DS_Store
 Thumbs.db
